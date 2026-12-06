@@ -5,7 +5,7 @@ manual attendance, pay) is managed in the ERP's Payroll module.
 """
 from functools import wraps
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
-from erp_client import call, ErpError, ERP_BASE_URL
+from erp_client import call, ErpError, ERP_PUBLIC_URL
 
 erp_bp = Blueprint('erp', __name__)
 
@@ -50,7 +50,7 @@ def home():
 
 @erp_bp.route('/signin')
 def signin():
-    return render_template('erp/signin.html', erp_url=f'{ERP_BASE_URL}/attendance-app')
+    return render_template('erp/signin.html', erp_url=f'{ERP_PUBLIC_URL}/attendance-app')
 
 
 @erp_bp.route('/sso')
@@ -59,7 +59,7 @@ def sso():
     try:
         res = call('POST', '/api/attendance-app/session', body={'token': token})
     except ErpError as e:
-        return render_template('erp/message.html', title='Could not sign in', message=str(e), erp_url=f'{ERP_BASE_URL}/attendance-app'), 401
+        return render_template('erp/message.html', title='Could not sign in', message=str(e), erp_url=f'{ERP_PUBLIC_URL}/attendance-app'), 401
     session.clear()
     session.permanent = True
     session['erp_session'] = res['session']
@@ -77,7 +77,7 @@ def logout():
 @erp_bp.route('/punch')
 @need('attendance:punch')
 def punch():
-    return render_template('erp/punch.html', erp_url=f'{ERP_BASE_URL}/attendance-app')
+    return render_template('erp/punch.html', erp_url=f'{ERP_PUBLIC_URL}/attendance-app')
 
 
 @erp_bp.route('/api/today')

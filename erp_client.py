@@ -10,6 +10,10 @@ import urllib.error
 import urllib.request
 
 ERP_BASE_URL = os.environ.get('ERP_BASE_URL', 'https://tiledger.mutexsystems.co.uk').rstrip('/')
+# Links the BROWSER opens (Sign in with TiLedger, Open from TiLedger). On the DigitalOcean server
+# ERP_BASE_URL is the ERP's internal address (http://tl-erp:3000) — fine for server-to-server calls,
+# but a phone can't open it. ERP_PUBLIC_URL is the address people use (owner 2026-12-07).
+ERP_PUBLIC_URL = os.environ.get('ERP_PUBLIC_URL', 'https://tiledger.mutexsystems.co.uk').rstrip('/')
 
 
 class ErpError(Exception):
